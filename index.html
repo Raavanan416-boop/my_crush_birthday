@@ -107,6 +107,30 @@ button:focus-visible,.inp:focus-visible,textarea:focus-visible{outline:3px solid
 textarea{width:100%;height:150px;resize:none;border:2px dashed #ff9cc6;border-radius:18px;padding:12px;font:500 1rem/26px 'Fredoka',sans-serif;color:#b03a74;caret-color:#ff5c9d;outline:0;background:repeating-linear-gradient(#ffeaf3,#ffeaf3 25px,#ffc6dd 26px)}
 #modal{position:absolute;inset:0;background:#33415c66;display:none;align-items:center;justify-content:center;z-index:20;padding:24px}
 #modal.show{display:flex}
+#wishModal{position:absolute;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(51,65,92,.44);backdrop-filter:blur(3px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease}
+#wishModal.show{opacity:1;visibility:visible;pointer-events:auto}
+#wishModal .wm-wrap{position:relative;width:100%;max-width:336px;display:flex;justify-content:center}
+#wishModal .wm-card{position:relative;width:100%;max-height:88%;overflow-y:auto;background:linear-gradient(180deg,#fffdf6 0%,#fff8fc 100%);border:2.5px dashed #ffb5d5;border-radius:28px;box-shadow:0 0 0 5px #fffdf6,0 16px 36px rgba(76,141,246,.24),0 8px 20px rgba(255,112,166,.22);padding:22px 20px 20px;text-align:center;transform:scale(.84) translateY(12px);opacity:0;transition:transform .34s cubic-bezier(.22,1.35,.48,1),opacity .26s ease;z-index:1}
+#wishModal.show .wm-card{transform:scale(1) translateY(0);opacity:1}
+#wishModal .wm-img{display:block;width:min(205px,60vw);max-width:100%;height:auto;margin:0 auto;filter:drop-shadow(0 6px 14px rgba(255,112,166,.18))}
+#wishModal .wm-title{margin:14px 0 0;font-family:'Fredoka','Nirmala UI','Noto Sans Tamil',sans-serif;font-weight:700;font-size:1.2rem;line-height:1.4;color:#d6457f}
+#wishModal .wm-sub{margin:6px 0 0;font-size:.92rem;font-weight:500;line-height:1.45;color:#5b6b8a}
+#wishModal .wm-btn{margin-top:16px;max-width:220px;padding:12px 24px;font-size:1rem;background:linear-gradient(180deg,#ff8fbf 0%,#ff5c9d 100%);box-shadow:0 5px 0 rgba(214,69,127,.26),0 10px 18px rgba(255,92,157,.3)}
+#wishModal .wm-deco{position:absolute;inset:-12px;pointer-events:none;z-index:2}
+#wishModal .wm-f,#wishModal .wm-s{position:absolute;opacity:0;transition:opacity .35s ease}
+#wishModal.show .wm-f{opacity:.92;animation:wmFloat 3.1s ease-in-out infinite}
+#wishModal.show .wm-s{opacity:.95;animation:wmTwinkle 2.2s ease-in-out infinite}
+#wishModal .wm-h1{left:4px;top:-4px;width:20px;height:20px;color:#ff70a6;animation-delay:0s}
+#wishModal .wm-s1{left:30px;top:-10px;width:14px;height:14px;color:#fde047;animation-delay:.2s}
+#wishModal .wm-h2{right:6px;top:0;width:17px;height:17px;color:#ff9cc6;animation-delay:.5s}
+#wishModal .wm-s2{right:28px;top:-9px;width:14px;height:14px;color:#9ccaf5;animation-delay:.8s}
+#wishModal .wm-h3{left:-6px;bottom:42px;width:15px;height:15px;color:#ffb5d5;animation-delay:.9s}
+#wishModal .wm-s3{left:14px;bottom:-4px;width:15px;height:15px;color:#fde047;animation-delay:1.1s}
+#wishModal .wm-h4{right:-4px;bottom:26px;width:19px;height:19px;color:#ff70a6;animation-delay:.35s}
+#wishModal .wm-s4{right:22px;bottom:-6px;width:13px;height:13px;color:#9ccaf5;animation-delay:.65s}
+@keyframes wmFloat{0%,100%{transform:translateY(0) rotate(-6deg) scale(1)}50%{transform:translateY(-7px) rotate(6deg) scale(1.1)}}
+@keyframes wmTwinkle{0%,100%{transform:scale(.82) rotate(0deg);opacity:.65}50%{transform:scale(1.18) rotate(18deg);opacity:1}}
+@media(max-width:380px){#wishModal{padding:16px}#wishModal .wm-card{padding:18px 16px}#wishModal .wm-title{font-size:1.1rem}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 </head>
@@ -279,8 +303,29 @@ textarea{width:100%;height:150px;resize:none;border:2px dashed #ff9cc6;border-ra
     <textarea id="wish" placeholder="(Type your sweet birthday wishes here... 💭✨)"></textarea>
     <div class="flex items-end justify-center gap-2 mt-2"><span class="hand" style="font-size:1rem">Sending<br>Lots of</span><img src="wish-shinchan.png" alt="Shin Chan and Shiro with a Make a Wish gift box" style="display:block;width:185px;max-width:60%;height:auto;flex:none"><span class="hand" style="font-size:1rem">Love!</span></div>
   </div>
-  <button id="sendBtn" class="btn pink" onclick="goHome()">🏠 Go Home</button>
+  <button id="sendBtn" type="button" class="btn pink" onclick="goHome(event)">🏠 Go Home</button>
 </section>
+
+<div id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishModalTitle" aria-hidden="true">
+  <div class="wm-wrap">
+    <div class="wm-deco" aria-hidden="true">
+      <svg class="wm-f wm-h1" viewBox="0 0 24 24"><use href="#heart"/></svg>
+      <svg class="wm-s wm-s1" viewBox="0 0 24 24"><use href="#star"/></svg>
+      <svg class="wm-f wm-h2" viewBox="0 0 24 24"><use href="#heart"/></svg>
+      <svg class="wm-s wm-s2" viewBox="0 0 24 24"><use href="#star"/></svg>
+      <svg class="wm-f wm-h3" viewBox="0 0 24 24"><use href="#heart"/></svg>
+      <svg class="wm-s wm-s3" viewBox="0 0 24 24"><use href="#star"/></svg>
+      <svg class="wm-f wm-h4" viewBox="0 0 24 24"><use href="#heart"/></svg>
+      <svg class="wm-s wm-s4" viewBox="0 0 24 24"><use href="#star"/></svg>
+    </div>
+    <div class="wm-card">
+      <img src="murugan-wish.png" alt="Cute Lord Murugan blessing illustration" class="wm-img">
+      <h3 id="wishModalTitle" class="wm-title">உங்கள் Wish நிறைவேறட்டும்! 💗</h3>
+      <p class="wm-sub">May all your beautiful wishes come true. ✨</p>
+      <button type="button" id="wishOkBtn" class="btn pink wm-btn" onclick="closeWishPopup(event)">Okay 💗</button>
+    </div>
+  </div>
+</div>
 
 </div>
 
@@ -721,13 +766,32 @@ function resetCake(){
   blown=false;cutDone=false;document.querySelectorAll('#candles,#candles2').forEach(e=>e.classList.remove('out'));$('tapHint').style.display='';$('cutLayer').classList.remove('cutting');$('hintTxt').textContent='Tap the cake to blow the candles 🕯️';
   $('cakeMsg').textContent='Touch the candles to blow them out!';
   $('nextBtn').classList.add('hidden2')}
-function goHome(){
+let wishModalOpen=false,lastWishSent='';
+function goHome(e){
+  if(e&&e.preventDefault)e.preventDefault();
+  if(wishModalOpen)return;
   const text=$('wish').value.trim();
-  if(text){const d=new Date();
+  if(text&&text!==lastWishSent){lastWishSent=text;const d=new Date();
     store('crush_birthday_wish',text.slice(0,2000));store('crush_birthday_wish_at',d.toISOString());
     setQ(getQ().concat({id:d.getTime()+'-'+Math.random().toString(36).slice(2,7),text:text.slice(0,2000),at:d.toLocaleString()}));
     flushPending()}
-  $('wish').value='';resetCake();go(1)}
+  const m=$('wishModal');if(!m)return;
+  wishModalOpen=true;
+  m.classList.add('show');
+  m.setAttribute('aria-hidden','false');
+  setTimeout(()=>{if(wishModalOpen&&$('wishOkBtn'))$('wishOkBtn').focus()},60);
+}
+function closeWishPopup(e){
+  if(e&&e.preventDefault)e.preventDefault();
+  if(!wishModalOpen)return;
+  const m=$('wishModal');if(!m)return;
+  wishModalOpen=false;
+  m.classList.remove('show');
+  m.setAttribute('aria-hidden','true');
+  if($('sendBtn'))$('sendBtn').focus();
+}
+$('wishModal').addEventListener('click',e=>{if(e.target===$('wishModal')||e.target.classList.contains('wm-wrap'))closeWishPopup(e)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishModalOpen)closeWishPopup(e)});
 </script>
 </body>
 </html>
