@@ -65,10 +65,7 @@ body{font-family:'Fredoka','Trebuchet MS',sans-serif;background:linear-gradient(
 #cutLayer #notch{opacity:0}
 @keyframes ntc{to{opacity:1}}
 .img-home{background-image:url(home-bears.png)}
-.img-home-card{background-image:url(home-card-bears.png)}
 .img-letter{background-image:url(letter-bears.png)}
-.img-appreciation{background-image:url(appreciation-bears.png)}
-.img-wish{background-image:url(wish-bears.png)}
 .sheet{position:absolute;inset:0;background:#33415c66;display:none;align-items:center;justify-content:center;z-index:25;padding:18px}
 .sheet.show{display:flex}
 .sheet .card{max-width:340px;max-height:88%;overflow-y:auto;margin:0;animation:pup .35s cubic-bezier(.3,1.5,.5,1)}
@@ -85,6 +82,18 @@ body{font-family:'Fredoka','Trebuchet MS',sans-serif;background:linear-gradient(
 .cls{position:absolute;right:10px;top:8px;width:32px;height:32px;border-radius:50%;border:2px solid #ffd1e6;background:#fff;color:#d6457f;font-size:1rem;cursor:pointer}
 .fh{position:absolute;pointer-events:none;animation:bnc 2s ease infinite}
 button:focus-visible,.inp:focus-visible,textarea:focus-visible{outline:3px solid #4c8df6;outline-offset:2px}
+#p0 .card{background:#fcf9f2;border:2.5px dashed #ff9bc5;border-radius:26px;box-shadow:0 0 0 4px #fcf9f2,0 12px 26px #5b8fc738;padding:20px 20px 24px;margin-top:18px}
+#p0 .name-bears{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}
+#p0 .name-wrap{position:relative;width:calc(100% - 12px);max-width:326px;margin:14px auto 0}
+#p0 .name-ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:#ff7db3;pointer-events:none}
+#p0 .inp{margin:0;border:2px dashed #ff9ec7;border-radius:999px;padding:12px 20px 12px 48px;background:#fff;color:#444d68;text-align:left;font-size:1.02rem;box-shadow:inset 0 1px 4px #ff9ec722;transition:border-color .2s,box-shadow .2s}
+#p0 .inp::placeholder{color:#867c93;opacity:1}
+#p0 .inp:focus{border-color:#ff6ba8;box-shadow:0 0 0 4px #ff9ec72e}
+#p0 .name-hearts{position:absolute;right:-10px;top:-12px;width:30px;height:30px;pointer-events:none}
+#p0 .name-btn-wrap{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:2px}
+#p0 .name-rays{width:22px;height:28px;flex:none;pointer-events:none}
+#p0 .btn{margin:0;width:100%;max-width:244px;padding:13px 22px;font-size:1.05rem;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(180deg,#ff7bb6 0%,#ff4390 100%);border:1.5px solid #ff4290;box-shadow:inset 0 2px 2px #ffffff73,inset 0 -4px 0 #d9267270,0 7px 16px #ff46934d}
+#p0 .btn:active{transform:translateY(2px);box-shadow:inset 0 2px 2px #ffffff66,inset 0 -2px 0 #d9267270,0 3px 8px #ff469340}
 #intro,#intro *{box-sizing:border-box}
 #intro{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,#1a0b34 0%,#090318 58%,#020107 100%);z-index:100;display:none;overflow:hidden;opacity:1;transition:opacity 1.05s ease}
 #intro::before{content:"";position:absolute;left:50%;top:48%;width:min(96vw,620px);height:min(56vh,420px);transform:translate(-50%,-50%) scale(.75);background:radial-gradient(ellipse,rgba(255,112,166,.26) 0%,rgba(196,166,255,.17) 44%,rgba(142,197,255,.08) 68%,transparent 78%);filter:blur(26px);opacity:0;pointer-events:none;z-index:1;transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.22,1,.36,1)}
@@ -117,13 +126,45 @@ textarea{width:100%;height:150px;resize:none;border:2px dashed #ff9cc6;border-ra
 
 <!-- PAGE 0 : NAME CHECK -->
 <section class="page active" id="p0">
-  <h1 class="ttl" style="margin-top:34px;font-size:2.3rem">Before Your<br><span class="p">Surprise! ♡</span></h1>
+  <h1 class="ttl" style="margin-top:26px;font-size:2.3rem">Before Your<br><span class="p">Surprise! ♡</span></h1>
   <div class="ribbon">Just a tiny check before we begin 💗</div>
-  <div class="card text-center" style="margin-top:22px">
-    <div class="hug img-home-card" style="width:200px;margin:0 auto"></div>
-    <input id="nameIn" class="inp" type="text" placeholder="Enter your name..." autocomplete="off" maxlength="60" aria-label="Your name" style="text-align:center;margin-top:14px">
-    <div id="nameErr" class="err" role="alert" style="text-align:center"></div>
-    <button id="nameBtn" class="btn pink" style="margin-top:6px" onclick="checkName()">Continue ♡</button>
+  <div class="card text-center">
+    <img src="home-card-bears.png" alt="Cute panda and brown bear peeking happily" class="name-bears">
+    <div class="name-wrap">
+      <svg class="name-ico" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="7.5" r="4" fill="currentColor"/>
+        <path d="M4.8 19.6c0-3.6 3.2-5.9 7.2-5.9s7.2 2.3 7.2 5.9c0 .8-.6 1.4-1.4 1.4H6.2c-.8 0-1.4-.6-1.4-1.4z" fill="currentColor"/>
+      </svg>
+      <input id="nameIn" class="inp" type="text" placeholder="Enter your name..." autocomplete="off" maxlength="60" aria-label="Your name">
+      <svg class="name-hearts" viewBox="0 0 36 36" aria-hidden="true">
+        <g transform="translate(15 13) rotate(18)">
+          <path d="M0 5.4C-5.6 1-8.2-2.2-8.2-5.1A4.3 4.3 0 0 1 0-6.2a4.3 4.3 0 0 1 8.2 1.1C8.2-2.2 5.6 1 0 5.4z" fill="#ffd8ea" fill-opacity=".55" stroke="#ff76af" stroke-width="2" stroke-linejoin="round"/>
+        </g>
+        <g transform="translate(27 24) rotate(22) scale(.62)">
+          <path d="M0 5.4C-5.6 1-8.2-2.2-8.2-5.1A4.3 4.3 0 0 1 0-6.2a4.3 4.3 0 0 1 8.2 1.1C8.2-2.2 5.6 1 0 5.4z" fill="none" stroke="#ff76af" stroke-width="2.6" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+    <div id="nameErr" class="err" role="alert" style="text-align:center;margin:6px 0 4px"></div>
+    <div class="name-btn-wrap">
+      <svg class="name-rays" viewBox="0 0 24 30" aria-hidden="true">
+        <line x1="4" y1="5" x2="18" y2="14" stroke="#ff7eb5" stroke-width="3.6" stroke-linecap="round"/>
+        <line x1="2" y1="19" x2="16" y2="23" stroke="#ff7eb5" stroke-width="3.6" stroke-linecap="round"/>
+      </svg>
+      <button id="nameBtn" class="btn pink" onclick="checkName()">
+        <span>Continue</span>
+        <svg width="18" height="17" viewBox="0 0 24 22" fill="none" aria-hidden="true">
+          <path d="M12 19.6C5.2 14.3 2.2 10.6 2.2 7.1A4.9 4.9 0 0 1 12 5.9a4.9 4.9 0 0 1 9.8 1.2c0 3.5-3 7.2-9.8 12.5z" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+        </svg>
+        <svg width="18" height="16" viewBox="0 0 20 18" fill="none" aria-hidden="true">
+          <path d="M2.5 9h14M11.5 3.5 17 9l-5.5 5.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <svg class="name-rays" viewBox="0 0 24 30" aria-hidden="true">
+        <line x1="20" y1="5" x2="6" y2="14" stroke="#ff7eb5" stroke-width="3.6" stroke-linecap="round"/>
+        <line x1="22" y1="19" x2="8" y2="23" stroke="#ff7eb5" stroke-width="3.6" stroke-linecap="round"/>
+      </svg>
+    </div>
   </div>
 </section>
 
@@ -184,7 +225,7 @@ textarea{width:100%;height:150px;resize:none;border:2px dashed #ff9cc6;border-ra
       <span class="hand">Keep being you ♡</span>
       <div class="sticky" style="position:relative;transform:rotate(5deg);font-size:.95rem">The world is lucky to have you in it! ♥</div>
     </div>
-    <div class="hug img-appreciation" style="width:170px;margin:6px auto 0"></div>
+    <img src="appreciation-shinchan.png" alt="Shin Chan and Shiro celebrating with a birthday cake" style="display:block;width:180px;max-width:100%;height:auto;margin:8px auto 0">
   </div>
   <div class="ribbon" style="margin-top:14px;color:#d6457f;border-color:#ffb5d5;background:linear-gradient(#fff,#ffe6f1)">You're not just special today... You're Awesome Always! ♡</div>
   <button class="btn pink" onclick="go(4)">Let's Cut the Cake! 🎂 ➔</button>
@@ -236,7 +277,7 @@ textarea{width:100%;height:150px;resize:none;border:2px dashed #ff9cc6;border-ra
     <div class="sticky" style="right:-6px;top:-14px;transform:rotate(7deg);font-size:.9rem">For:<br>Birthday Person 🎂</div>
     <p class="text-sm font-medium pr-16 mb-3" style="color:#4a5a78">Dear Friend,<br>Enter your wish below for our Birthday Star! ✍️</p>
     <textarea id="wish" placeholder="(Type your sweet birthday wishes here... 💭✨)"></textarea>
-    <div class="flex items-end justify-center gap-2 mt-2"><span class="hand" style="font-size:1rem">Sending<br>Lots of</span><div class="hug img-wish" style="width:150px"></div><span class="hand" style="font-size:1rem">Love!</span></div>
+    <div class="flex items-end justify-center gap-2 mt-2"><span class="hand" style="font-size:1rem">Sending<br>Lots of</span><img src="wish-shinchan.png" alt="Shin Chan and Shiro with a Make a Wish gift box" style="display:block;width:185px;max-width:60%;height:auto;flex:none"><span class="hand" style="font-size:1rem">Love!</span></div>
   </div>
   <button id="sendBtn" class="btn pink" onclick="goHome()">🏠 Go Home</button>
 </section>
